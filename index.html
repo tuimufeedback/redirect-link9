@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tối Ưu iOS / Android - Không Khung Xanh</title>
+<style>
+body {
+    font-family: sans-serif;
+    padding: 20px;
+    text-align: center;
+}
+
+/* XÓA KHUNG XANH */
+*:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+input, textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+input:focus, textarea:focus {
+    outline: none !important;
+    box-shadow: none !important;
+    border: none !important;
+}
+
+/* IOS TEXT (KHÔNG NÚT) */
+#iosBox {
+    display: none;
+    margin-top: 20px;
+    font-size: 20px;
+    padding: 14px;
+    border-radius: 10px;
+    background: #f2f2f2;
+}
+
+/* ANDROID (CÓ NÚT) */
+#androidBox {
+    display: none;
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 16px 20px;
+    background: #ff5722;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 20px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<h2>Tối Ưu iOS / Android – Không Khung Xanh</h2>
+
+<!-- iOS -->
+<div id="iosBox">
+    <p>Nhấn để sao chép & bôi đen:</p>
+    <textarea id="iosText" rows="2" style="width:100%;font-size:20px;border:none;">
+https://s.shopee.vn/4VVOV1W6c9
+    </textarea>
+</div>
+
+<!-- Android -->
+<div id="androidBox">
+    <p>Android cần nhấn nút để sao chép:</p>
+    <button class="btn" onclick="copyAndroid()">Sao chép liên kết</button>
+</div>
+
+<script>
+function isIOS() {
+    return /iPhone|iPad|iPod/i.test(navigator.userAgent);
+}
+
+function isAndroid() {
+    return /Android/i.test(navigator.userAgent);
+}
+
+window.onload = () => {
+    if (isIOS()) {
+        document.getElementById("iosBox").style.display = "block";
+        const t = document.getElementById("iosText");
+        setTimeout(() => {
+            t.focus();
+            t.select();  // Auto-bôi đen KHÔNG KHUNG XANH
+        }, 300);
+    } else if (isAndroid()) {
+        document.getElementById("androidBox").style.display = "block";
+    }
+};
+
+// Nút Android
+function copyAndroid() {
+    const text = "https://s.shopee.vn/4VVOV1W6c9";
+    navigator.clipboard.writeText(text);
+    alert("Đã sao chép!");
+}
+</script>
+
+</body>
+</html>
